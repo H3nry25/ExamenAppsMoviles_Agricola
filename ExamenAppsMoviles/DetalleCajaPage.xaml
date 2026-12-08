@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExamenAppsMoviles.DetalleCajaPage"
+             Title="Detalle de Caja">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16" RowSpacing="10">
+
+        <!-- Cabecera de Caja -->
+        <Frame Grid.Row="0" Padding="12" CornerRadius="10">
+            <VerticalStackLayout Spacing="4">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label x:Name="lblEtiqueta" FontAttributes="Bold" FontSize="18" />
+                    <Label x:Name="lblEstado" Grid.Column="1" FontAttributes="Bold" FontSize="15" />
+                </Grid>
+                <Label x:Name="lblClienteTipo" />
+                <Label x:Name="lblFechaCierre" FontSize="12" IsVisible="False" />
+                <Label x:Name="lblMotivoReapertura" FontSize="12" IsVisible="False" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Resumen en tiempo real -->
+        <Frame Grid.Row="1" Padding="12" CornerRadius="10">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                    <Label x:Name="lblTotalBonches" FontAttributes="Bold" FontSize="18" HorizontalOptions="Center" />
+                    <Label Text="Bonches" FontSize="12" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                    <Label x:Name="lblTotalTallos" FontAttributes="Bold" FontSize="18" HorizontalOptions="Center" />
+                    <Label Text="Tallos" FontSize="12" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                    <Label x:Name="lblVariedades" FontAttributes="Bold" FontSize="18" HorizontalOptions="Center" />
+                    <Label Text="Variedades" FontSize="12" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Grid>
+        </Frame>
+
+        <!-- Botones de acción -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="8">
+            <Button x:Name="btnVolver" Grid.Column="0" Text="← Volver" Clicked="OnVolverClicked" />
+            <Button x:Name="btnAgregarBonche" Grid.Column="1" Text="+ Bonche" Clicked="OnAgregarBoncheClicked" />
+            <Button x:Name="btnCerrarReabrir" Grid.Column="2" Text="Cerrar Caja" Clicked="OnCerrarReabrirClicked" />
+        </Grid>
+
+        <!-- Lista de Bonches -->
+        <CollectionView Grid.Row="3" x:Name="cvBonches" SelectionMode="Single" SelectionChanged="OnBoncheSeleccionado">
+            <CollectionView.EmptyView>
+                <Label Text="Esta caja no tiene bonches aún." HorizontalOptions="Center" VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,4" Padding="10" CornerRadius="8">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding VariedadNombre}" FontAttributes="Bold" FontSize="15" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding Tallos, StringFormat='{0} tallos'}" FontAttributes="Bold" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="{Binding LongitudCm, StringFormat='Longitud: {0} cm'}" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding Bloque, StringFormat='Bloque: {0}'}" />
+                            <Label Grid.Row="2" Grid.Column="0" Text="{Binding Cosechador, StringFormat='Cosechador: {0}'}" FontSize="12" />
+                            <Label Grid.Row="2" Grid.Column="1" Text="{Binding EstadoTexto}" FontSize="12" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

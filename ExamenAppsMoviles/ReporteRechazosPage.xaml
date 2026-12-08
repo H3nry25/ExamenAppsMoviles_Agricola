@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExamenAppsMoviles.ReporteRechazosPage"
+             Title="Reporte de Rechazos">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <Frame Grid.Row="0" Padding="12" CornerRadius="10">
+            <Label x:Name="lblResumen" FontAttributes="Bold" FontSize="15" />
+        </Frame>
+
+        <CollectionView Grid.Row="1" x:Name="cvRechazos">
+            <CollectionView.EmptyView>
+                <Label Text="No existen bonches rechazados." HorizontalOptions="Center" VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,4" Padding="10" CornerRadius="8">
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding VariedadNombre}" FontAttributes="Bold" FontSize="15" />
+                                <Label Grid.Column="1" Text="{Binding CodigoEtiqueta, StringFormat='Caja: {0}'}" FontAttributes="Bold" />
+                            </Grid>
+                            <Label Text="{Binding CausaRechazo, StringFormat='Causa: {0}'}" FontAttributes="Bold" />
+                            <Label Text="{Binding Cliente, StringFormat='Cliente: {0}'}" FontSize="12" />
+                            <Grid ColumnDefinitions="*,*">
+                                <Label Text="{Binding Bloque, StringFormat='Bloque: {0}'}" FontSize="12" />
+                                <Label Grid.Column="1" Text="{Binding Cosechador, StringFormat='Cosechador: {0}'}" FontSize="12" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="← Volver a Cajas" Clicked="OnVolverClicked" />
+
+    </Grid>
+</ContentPage>

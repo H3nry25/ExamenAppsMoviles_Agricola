@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExamenAppsMoviles.ListaCajasPage"
+             Title="Postcosecha - Cajas">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">
+
+        <!-- Formulario Nueva Caja -->
+        <Frame Grid.Row="0" Padding="12" CornerRadius="10">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Nueva Caja" FontAttributes="Bold" FontSize="16" />
+                <Entry x:Name="txtCliente" Placeholder="Cliente (ej. Rosas Export)" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Picker x:Name="pckTipoCaja" Title="Tipo" Grid.Column="0">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>QB</x:String>
+                                <x:String>HB</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Entry x:Name="txtCodigoEtiqueta" Placeholder="Código Etiqueta" Grid.Column="1" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button Text="Crear Caja" Clicked="OnCrearCajaClicked" Grid.Column="0" />
+                    <Button Text="Listar" Clicked="OnBuscarClicked" Grid.Column="1" />
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Barra de acciones -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <Label Text="Cajas Registradas" VerticalOptions="Center" FontAttributes="Bold" FontSize="16" />
+            <Button Grid.Column="1" Text="Variedades" Clicked="OnVariedadesClicked" />
+            <Button Grid.Column="2" Text="Reporte Rechazos" Clicked="OnReporteRechazosClicked" />
+        </Grid>
+
+        <!-- Lista de Cajas -->
+        <CollectionView Grid.Row="2" x:Name="cvCajas" SelectionMode="Single" SelectionChanged="OnCajaSeleccionada">
+            <CollectionView.EmptyView>
+                <Label Text="No hay cajas registradas aún." HorizontalOptions="Center" VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,4" Padding="12" CornerRadius="8">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding CodigoEtiqueta}" FontAttributes="Bold" FontSize="16" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding Estado}" FontAttributes="Bold" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="{Binding Cliente}" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="{Binding TipoCaja}" FontAttributes="Bold" />
+                            <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding FechaCierre, StringFormat='Cierre: {0}'}" FontSize="12" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,11 @@
+<Shell
+    x:Class="ExamenAppsMoviles.AppShell"
+    xmlns:local="clr-namespace:ExamenAppsMoviles"
+    Title="ExamenAppsMoviles">
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>

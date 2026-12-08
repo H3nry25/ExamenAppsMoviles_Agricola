@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExamenAppsMoviles.VariedadesPage"
+             Title="Catálogo de Variedades">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <!-- Formulario CRUD -->
+        <Frame Grid.Row="0" Padding="12" CornerRadius="10">
+            <VerticalStackLayout Spacing="8">
+                <Label x:Name="lblTituloForm" Text="Nueva Variedad" FontAttributes="Bold" FontSize="16" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Entry x:Name="txtNombre" Placeholder="Nombre (ej. Freedom)" Grid.Column="0" />
+                    <Entry x:Name="txtColor" Placeholder="Color (ej. Rojo)" Grid.Column="1" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Entry x:Name="txtLongMin" Placeholder="Long. Mín (cm)" Keyboard="Numeric" Grid.Column="0" />
+                    <Entry x:Name="txtLongMax" Placeholder="Long. Máx (cm)" Keyboard="Numeric" Grid.Column="1" />
+                </Grid>
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                    <Button Text="Guardar" Clicked="OnGuardarClicked" Grid.Column="0" />
+                    <Button Text="Listar" Clicked="OnListarClicked" Grid.Column="1" />
+                    <Button Text="Limpiar" Clicked="OnLimpiarClicked" Grid.Column="2" />
+                    <Button x:Name="btnEliminar" Text="Eliminar" Clicked="OnEliminarClicked" IsVisible="False" Grid.Column="3" />
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Lista de Variedades -->
+        <CollectionView Grid.Row="1" x:Name="cvVariedades" SelectionMode="Single" SelectionChanged="OnVariedadSeleccionada">
+            <CollectionView.EmptyView>
+                <Label Text="No hay variedades registradas." HorizontalOptions="Center" VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,4" Padding="10" CornerRadius="8">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding Nombre}" FontAttributes="Bold" FontSize="15" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="{Binding Color}" FontAttributes="Bold" />
+                            <Label Grid.Row="1" Grid.ColumnSpan="2" FontSize="12">
+                                <Label.Text>
+                                    <MultiBinding StringFormat="Rango: {0} cm - {1} cm">
+                                        <Binding Path="LongitudMinCm" />
+                                        <Binding Path="LongitudMaxCm" />
+                                    </MultiBinding>
+                                </Label.Text>
+                            </Label>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="← Volver a Cajas" Clicked="OnVolverClicked" />
+
+    </Grid>
+</ContentPage>
